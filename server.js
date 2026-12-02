@@ -4,6 +4,10 @@ app.use(express.json());
 
 let data = {"00000001": "hello"};
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.get('/data', (req, res) => {
   res.json(data);
 });
